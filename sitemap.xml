@@ -7,6 +7,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wingg.app/"/>
   </url>
   <url>
+    <loc>https://wingg.app/coding-agents/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wingg.app/coding-agents/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://wingg.app/pt/coding-agents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wingg.app/coding-agents/"/>
+  </url>
+  <url>
     <loc>https://wingg.app/terms/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://wingg.app/terms/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://wingg.app/pt/terms/"/>
@@ -29,6 +35,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://wingg.app/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://wingg.app/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wingg.app/"/>
+  </url>
+  <url>
+    <loc>https://wingg.app/pt/coding-agents/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wingg.app/coding-agents/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://wingg.app/pt/coding-agents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wingg.app/coding-agents/"/>
   </url>
   <url>
     <loc>https://wingg.app/pt/terms/</loc>

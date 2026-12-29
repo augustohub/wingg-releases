@@ -57,13 +57,9 @@ document.querySelectorAll("button[data-wings]").forEach((button) => {
 // The agent's messages: the tile shows each one, and the button answers it and shows the next.
 const agentsStrip = document.getElementById("agents-strip");
 if (agentsStrip) {
-  const messages = [
-    { says: "Claude wants your OK", detail: "Run the pending migrations", icon: "check" },
-    { says: "Claude has a question", detail: "Which database should the tests use?", icon: "term" },
-    { says: "Claude hit an error", detail: "I hit the rate limit. Try again in a minute.", icon: "term" },
-    { says: "Claude is done", detail: "All 214 tests pass in Note.swift.", icon: "term" },
-  ];
   const tile = agentsStrip.querySelector(".tile.ask");
+  // The words are in the language files (app.messages), and the page carries them on the tile.
+  const messages = JSON.parse(tile.dataset.messages);
   let index = 0;
   // Only a request has the check. Every message has the button that goes to the terminal.
   const next = () => {
@@ -71,7 +67,7 @@ if (agentsStrip) {
     const message = messages[index];
     tile.querySelector(".says").textContent = message.says;
     tile.querySelector(".detail").textContent = message.detail;
-    tile.querySelector(".ok.ring").hidden = message.icon !== "check";
+    tile.querySelector(".ok.ring").hidden = !message.asks;
     tile.classList.remove("next");
     void tile.offsetWidth;
     tile.classList.add("next");
@@ -299,10 +295,13 @@ if (shop.paddleToken && shop.paddlePrice) {
       button.setAttribute("aria-busy", "true");
       loadCheckout()
         .then((paddle) => {
+          const language = document.documentElement.lang === "pt-BR" ? "pt-BR" : "en";
           paddle.Checkout.open({
             items: [{ priceId: shop.paddlePrice, quantity: 1 }],
+            // The license server writes the email with the key in this language.
+            customData: { language },
             ...(shop.paddleDiscount && { discountId: shop.paddleDiscount }),
-            settings: { locale: document.documentElement.lang === "pt-BR" ? "pt-BR" : "en", variant: "one-page" },
+            settings: { locale: language, variant: "one-page" },
           });
         })
         .catch(() => { location.href = button.href; })
@@ -312,4 +311,25 @@ if (shop.paddleToken && shop.paddlePrice) {
   if (document.querySelector("[data-price]")) {
     (window.requestIdleCallback || ((run) => setTimeout(run, 1)))(showLocalPrices);
   }
+}
+
+// The coding agents page. The Agents panel: an answer on a card shows what Wingg did with it.
+document.querySelectorAll("#answer-demo [data-say]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const card = button.closest(".acard");
+    card.querySelector(".said").textContent = button.dataset.say;
+    card.classList.add("answered");
+  });
+});
+
+// The rings of Agent limits: each button shows one state.
+const rings = document.getElementById("rings");
+if (rings) {
+  const picks = rings.querySelectorAll("[data-ring]");
+  picks.forEach((pick) => {
+    pick.addEventListener("click", () => {
+      rings.dataset.state = pick.dataset.ring;
+      picks.forEach((other) => other.setAttribute("aria-pressed", String(other === pick)));
+    });
+  });
 }

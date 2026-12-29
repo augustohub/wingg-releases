@@ -18,7 +18,7 @@
 <meta property="og:title" content="Política de privacidade · Wingg">
 <meta property="og:description" content="O Wingg funciona no seu Mac. O app não tem conta, não tem analytics e não rastreia você. Poucas coisas saem para a internet, cada uma para uma função que você vê. Esta página lista todas.">
 <meta property="og:url" content="https://wingg.app/pt/privacy/">
-<meta property="og:image" content="https://wingg.app/assets/share-pt.jpg?v=c8c55948">
+<meta property="og:image" content="https://wingg.app/assets/share-pt.jpg?v=955c1a49">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dê asas ao seu Dock. O Wingg põe widgets vivos ao lado do seu Dock: sua agenda, sua música e suas conversas com seus agentes de código.">
@@ -27,10 +27,10 @@
 <link rel="icon" href="/assets/favicon.png?v=8da7a34b">
 <link rel="apple-touch-icon" href="/assets/icon.png?v=6aed7155">
 <link rel="preload" href="/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=a6ffbf70">
+<link rel="stylesheet" href="/assets/site.css?v=7af3a526">
 <script>document.documentElement.classList.add("js")</script>
 </head>
-<body>
+<body data-paddle-environment="production" data-paddle-token="live_f80dceed9fd2469237c04da8ddb" data-paddle-price="pri_01mb1186rk6xzdft91b2fvank4" data-paddle-list-price="pri_01mb1186ynbbr3qwa4pfqeqy57">
 <a class="skip" href="#main">Pular para o conteúdo</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-cal" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2v4M13 2v4"/></symbol>
@@ -65,7 +65,7 @@
     <a href="https://github.com/augustohub/wingg-releases/releases">Novidades</a>
   </nav>
   <a class="lang" href="/privacy/" lang="en" hreflang="en">English</a>
-    <span class="btn small soon">Em breve</span>
+    <a class="btn small" href="/pt/#buy" data-buy>Comprar o Wingg</a>
   </header>
 <main id="main">
 <article class="legal">
@@ -81,7 +81,7 @@
     <section>
     <h2>Quando você compra</h2>
         <p>O Paddle.com, o nosso revendedor, recebe o pagamento. Os dados do seu cartão vão só para o Paddle. Nós nunca os vemos.</p>
-        <p>O Paddle nos informa o seu e-mail e os valores da venda. Nós os guardamos com a sua licença, para enviar a chave e para achá-la de novo se você a perder.</p>
+        <p>O Paddle nos informa o seu e-mail, os valores da venda e o idioma da página em que você comprou. Nós os guardamos com a sua licença, para enviar a chave no seu idioma e para achá-la de novo se você a perder.</p>
       </section>
     <section>
     <h2>A licença e o teste</h2>
@@ -92,15 +92,15 @@
     <section>
     <h2>O que os widgets enviam</h2>
         <p>Atualizações: uma vez por dia o Wingg pede ao GitHub a lista de versões novas. Ele não envia um perfil do sistema.</p>
-        <p>Weather: as coordenadas da cidade que você escolheu, ou da cidade mais perto do seu Mac se você ligou isso, vão para o serviço de clima da Apple. O seu lugar exato nunca é salvo nem enviado.</p>
-        <p>Media: o título, o artista, o álbum e a duração da faixa que toca vão para o LRCLIB, para achar a letra. Você pode desligar as letras. Uma capa do Spotify é carregada do endereço que o Spotify informa.</p>
-        <p>YouTube, Pull requests, Bookmarks, Video download e Speed test começam desligados. Cada um fala só com o serviço que ele mostra: o YouTube com a sua própria chave do Google, o GitHub pela sua própria ferramenta gh, o site de um link que você salvou, o site de um link de vídeo que você deu, e os servidores da Apple em um teste que você inicia.</p>
-        <p>O Video download precisa de programas auxiliares. O Wingg só os baixa depois que você clica em Get It, escolhe Best quality ou aperta Try Again: o yt-dlp e o Deno do GitHub, e para Best quality o ffmpeg de ffmpeg.martin-riedl.de.</p>
+        <p>Tempo: as coordenadas da cidade que você escolheu, ou da cidade mais perto do seu Mac se você ligou isso, vão para o serviço de clima da Apple. O seu lugar exato nunca é salvo nem enviado.</p>
+        <p>Mídia: o título, o artista, o álbum e a duração da faixa que toca vão para o LRCLIB, para achar a letra. Você pode desligar as letras. Uma capa do Spotify é carregada do endereço que o Spotify informa.</p>
+        <p>YouTube, Pull requests, Favoritos, Baixar vídeo e Teste de velocidade começam desligados. Cada um fala só com o serviço que ele mostra: o YouTube com a sua própria chave do Google, o GitHub pela sua própria ferramenta gh, o site de um link que você salvou, o site de um link de vídeo que você deu, e os servidores da Apple em um teste que você inicia.</p>
+        <p>O widget Baixar vídeo precisa de complementos (programas auxiliares). O Wingg só os baixa depois que você clica em Baixar, escolhe Qualidade máxima ou clica em Tentar de novo: o yt-dlp e o Deno do GitHub, e para Qualidade máxima o ffmpeg de ffmpeg.martin-riedl.de.</p>
         <p>Cada um desses serviços vê o seu endereço IP, como qualquer site. O Wingg não envia nome, e-mail ou dados de uso com esses pedidos.</p>
       </section>
     <section>
     <h2>O que fica no seu Mac</h2>
-        <p>Todo o resto: as suas configurações, o histórico da área de transferência, as coisas da sua Shelf, os seus eventos e lembretes, o que os seus agentes dizem, e o log. Nada disso é enviado para nós ou para outra pessoa.</p>
+        <p>Todo o resto: os seus ajustes, o histórico da área de transferência, as coisas da sua Prateleira, os seus eventos e lembretes, o que os seus agentes dizem, e o log. Nada disso é enviado para nós ou para outra pessoa.</p>
         <p>O Wingg explica cada permissão do macOS em uma janela própria antes de o macOS perguntar, e só depois de um clique seu. Você pode retirar uma permissão nos Ajustes do Sistema.</p>
       </section>
     <section>
@@ -140,7 +140,7 @@
     <a href="/privacy/" hreflang="en">English</a>
   </div>
 </footer>
-<script src="/assets/site.js?v=0301c3cd" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/assets/site.js?v=f6f0c4ea" defer onerror="document.documentElement.classList.remove('js')"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "20789559537a4facb12a685a94853c30"}'></script>
 </body>
 </html>
