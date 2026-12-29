@@ -118,9 +118,17 @@ if (galleryRail) {
   let drag = null;
   let last = null;
   let place = 0;
-  // The row is drawn six times. The place stays inside the third one, so a person can throw the row a long way to
+  // The page holds the row once, and it is copied here five times. The copies are silent: a screen reader meets
+  // each panel once. The place stays inside the third one, so a person can throw the row a long way to
   // either side and still see panels. `turns` counts the loops, so the hills behind go on and do not jump with the row.
   let turns = 0;
+  const first = galleryRail.querySelector(".run");
+  for (let copy = 0; copy < 5; copy += 1) {
+    const run = first.cloneNode(true);
+    run.setAttribute("aria-hidden", "true");
+    run.querySelectorAll("img").forEach((picture) => { picture.alt = ""; });
+    first.parentNode.appendChild(run);
+  }
   const runs = galleryRail.querySelectorAll(".run");
   let length = 0;
   const measure = () => { length = runs[1].getBoundingClientRect().left - runs[0].getBoundingClientRect().left; };
@@ -170,8 +178,20 @@ if (galleryRail) {
     }
     hills();
     last = now;
-    requestAnimationFrame(step);
+    if (inSight) requestAnimationFrame(step);
+    else running = false;
   };
+  // The row moves only while it is in sight: off the screen it asks for no frames at all.
+  let inSight = true;
+  let running = true;
+  new IntersectionObserver(([entry]) => {
+    inSight = entry.isIntersecting;
+    if (inSight && !running) {
+      running = true;
+      last = null;
+      requestAnimationFrame(step);
+    }
+  }).observe(gallery);
   requestAnimationFrame(step);
   // A scroll that the row did not make itself is a person's: a finger, a wheel, a trackpad or the keyboard.
   galleryRail.addEventListener("scroll", () => {
@@ -210,4 +230,86 @@ if (galleryRail) {
     pause.setAttribute("aria-pressed", String(paused));
     pause.textContent = paused ? pause.dataset.play : pause.dataset.pause;
   });
+}
+
+// The reseller (Paddle) takes the payment. Its script loads when the page is at rest, to ask for the prices in the
+// visitor's country, or at once when a person presses a buy button. If it cannot load, the page keeps the prices
+// it has and a buy button goes where its link says: the price section.
+const shop = document.body.dataset;
+let checkout = null;
+
+function loadCheckout() {
+  checkout ||= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+    script.onload = () => {
+      if (shop.paddleEnvironment === "sandbox") Paddle.Environment.set("sandbox");
+      Paddle.Initialize({ token: shop.paddleToken });
+      resolve(Paddle);
+    };
+    script.onerror = () => {
+      script.remove();
+      checkout = null;
+      reject(new Error("The checkout did not load"));
+    };
+    document.head.append(script);
+  });
+  return checkout;
+}
+
+// The prices of the visitor's country, in place of the ones the page came with. Paddle finds the country by the
+// visitor's address on the internet. A visitor in Brazil also gets the note that says why the price is lower.
+function showLocalPrices() {
+  const ids = [...new Set([shop.paddlePrice, shop.paddleListPrice].filter(Boolean))];
+  loadCheckout()
+    .then((paddle) => paddle.PricePreview({ items: ids.map((priceId) => ({ priceId, quantity: 1 })) }))
+    .then(({ data }) => {
+      // Whole amounts show no cents. The real is written with a space, and on the Portuguese page so is the
+      // dollar, as that page writes it: "US$ 10".
+      const dollar = document.documentElement.lang === "pt-BR" ? "US$ " : "$";
+      const amounts = {};
+      data.details.lineItems.forEach((item) => {
+        amounts[item.price.id] = item.formattedTotals.total
+          .replace(/[.,]00$/, "").replace(/^R\$(?=\d)/, "R$ ").replace(/^\$(?=\d)/, dollar);
+      });
+      const paid = amounts[shop.paddlePrice];
+      const list = amounts[shop.paddleListPrice];
+      if (!paid) return;
+      document.querySelectorAll("[data-price]").forEach((place) => { place.textContent = paid; });
+      if (list) document.querySelectorAll("[data-list-price]").forEach((place) => { place.textContent = list; });
+      // A country with one price for good, launch or not (Brazil): no price struck out, no launch sticker, and
+      // the answers that name the launch say the one price.
+      if (list && list === paid) {
+        document.documentElement.classList.add("flat-price");
+        document.querySelectorAll("[data-flat]").forEach((answer) => {
+          answer.textContent = answer.dataset.flat.replace("{price}", paid);
+        });
+      }
+      if (data.address?.countryCode === "BR") {
+        document.querySelectorAll("[data-brazil]").forEach((note) => { note.hidden = false; });
+      }
+    })
+    .catch(() => {});
+}
+
+if (shop.paddleToken && shop.paddlePrice) {
+  document.querySelectorAll("[data-buy]").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      button.setAttribute("aria-busy", "true");
+      loadCheckout()
+        .then((paddle) => {
+          paddle.Checkout.open({
+            items: [{ priceId: shop.paddlePrice, quantity: 1 }],
+            ...(shop.paddleDiscount && { discountId: shop.paddleDiscount }),
+            settings: { locale: document.documentElement.lang === "pt-BR" ? "pt-BR" : "en", variant: "one-page" },
+          });
+        })
+        .catch(() => { location.href = button.href; })
+        .finally(() => button.removeAttribute("aria-busy"));
+    });
+  });
+  if (document.querySelector("[data-price]")) {
+    (window.requestIdleCallback || ((run) => setTimeout(run, 1)))(showLocalPrices);
+  }
 }

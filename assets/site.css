@@ -94,6 +94,17 @@ main { max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding
 .hero .lead, .band > .lead { text-wrap: balance; margin-left: auto; margin-right: auto; }
 .cta { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 .cta + .meta { margin-top: 16px; }
+/* The launch price's sticker: it sits on the corner of the buy button, a little turned, as a label stuck on it. */
+.btn:has(.sale) { position: relative; }
+.sale { position: absolute; top: -17px; right: -22px; padding: 5px 11px; border-radius: 9px; background: #fffaf2; color: #c2334f; font-family: var(--display); font-size: 13.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; transform: rotate(7deg); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4); }
+.cta:has(.sale) { margin-top: 38px; }
+.flat-price .sale, .flat-price .btn s { display: none; }
+.flat-price .cta:has(.sale) { margin-top: 26px; }
+/* The note for a visitor in Brazil: a green box under the buy buttons, in the green of the flag. */
+.brazil { display: flex; align-items: center; gap: 12px; width: fit-content; max-width: 100%; margin: 20px auto 0; padding: 12px 18px; border-radius: 14px; background: rgba(0, 156, 59, 0.2); box-shadow: inset 0 0 0 1px rgba(64, 214, 123, 0.55); color: #e6fff0; font-size: 1.06rem; font-weight: 600; text-align: left; }
+.brazil[hidden] { display: none; }
+.brazil .flag { flex: none; width: 30px; height: 21px; }
+.brazil + .meta { margin-top: 14px; }
 .hero .stage { margin-top: 22px; }
 .hero .stage::before { content: ""; position: absolute; z-index: -1; inset: -12% 8% 45%; background: radial-gradient(closest-side, rgba(255, 179, 122, 0.2), rgba(255, 179, 122, 0)); }
 .band { padding-top: clamp(96px, 11vw, 168px); text-align: center; }
@@ -204,7 +215,7 @@ button.tile:focus-visible { outline: 2px solid #fff; outline-offset: calc(var(--
   background: var(--pf); color: var(--pt); transition: transform 0.2s var(--ease-out), background-color 0.35s var(--ease-out);
 }
 .tile.ask .ok .i { width: calc(var(--u) * 17); height: calc(var(--u) * 17); stroke: currentColor; stroke-width: 2; }
-.ok:hover { transform: scale(1.08); }
+button.ok:hover { transform: scale(1.08); }
 .ok:focus-visible { outline: 2px solid #ff9f0a; outline-offset: 2px; border-radius: 50%; }
 
 /* Without Wingg: the room beside the Dock is free, shown as two dashed outlines. */
@@ -223,6 +234,9 @@ button.tile:focus-visible { outline: 2px solid #fff; outline-offset: calc(var(--
 .notes strong { display: block; color: var(--ink); font-weight: 600; font-size: 17px; line-height: 1.25; }
 .notes span { display: block; margin-top: 4px; font-size: 14px; color: #b4b9c4; }
 .wire { display: none; }
+/* Before the script places the notes, they take no room: the page under them does not jump when it does.
+   With no script (the "js" class is absent) they stay a plain list under the screen. */
+@media (min-width: 761px) { .js .explained:not(.placed) .notes { position: absolute; inset: 0; margin: 0; visibility: hidden; } }
 .placed .notes { position: absolute; inset: 0; margin: 0; display: block; pointer-events: none; }
 .placed .notes li { position: absolute; text-align: center; white-space: nowrap; }
 .placed .notes strong { color: var(--sky-ink); font-weight: 600; font-size: calc(var(--u) * 18); line-height: 1.2; letter-spacing: -0.01em; }
@@ -313,6 +327,7 @@ button.tile:focus-visible { outline: 2px solid #fff; outline-offset: calc(var(--
   .nav { gap: 16px; }
   .btn { white-space: normal; text-align: center; }
   .cta .btn { flex: 1 1 100%; }
+  .sale { right: 8px; }
   .segmented { max-width: 100%; overflow-x: auto; }
 }
 
@@ -336,6 +351,12 @@ button.tile:focus-visible { outline: 2px solid #fff; outline-offset: calc(var(--
 .gallery { position: relative; margin: 34px calc(50% - 50vw) 0; background: linear-gradient(180deg, #cdbcff, #a892f4); text-align: left; }
 /* Two rows of hills behind the panels. They follow the row at a slower pace, the far one slowest. */
 .gallery { overflow: hidden; }
+/* The two values that move the hills change on every frame. They are registered as not inherited, and only the
+   two hills take them: a new value restyles the hills, not every panel in the row. */
+@property --far { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --near { syntax: "<number>"; inherits: false; initial-value: 0; }
+.gallery::before { --far: inherit; }
+.gallery::after { --near: inherit; }
 .gallery::before, .gallery::after { content: ""; position: absolute; inset: auto 0 0; pointer-events: none; background-repeat: repeat-x; }
 .gallery::before { height: 62%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cpath fill='%238a72e6' d='M0 110C200 20 400 20 600 110S1000 200 1200 110V400H0Z'/%3E%3C/svg%3E"); background-size: 1500px 100%; background-position-x: calc(var(--far, 0) * -1px); opacity: 0.75; }
 .gallery::after { height: 38%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cpath fill='%236a54cc' d='M0 90C150 160 450 160 600 90S1050 20 1200 90V400H0Z'/%3E%3C/svg%3E"); background-size: 1900px 100%; background-position-x: calc(var(--near, 0) * -1px); opacity: 0.8; }
@@ -445,9 +466,43 @@ button.tile:focus-visible { outline: 2px solid #fff; outline-offset: calc(var(--
 }
 
 /* A finger needs more room than a pointer: the language link and the theme dots get a 44 px place. */
+/* The narrowest phones have no room for the menu's button. The same button is right under the title. */
+@media (max-width: 380px) { .nav .btn { display: none; } .nav .lang { margin-right: 6px; } }
 @media (max-width: 760px) {
   .lang { padding: 11px 8px; margin: -11px -8px; }
   .dots { gap: 12px; }
   .dots button { position: relative; width: 32px; height: 32px; }
   .dots button::before { content: ""; position: absolute; inset: -6px; }
+}
+
+/* A low window, such as a 768 px laptop: the title and the screen are shorter, so the wings are in sight at once. */
+@media (min-width: 761px) and (max-height: 820px) {
+  .hero { padding-top: 22px; }
+  h1.display { font-size: clamp(2.6rem, 9.6vh, 5.5rem); }
+  .hero .lead { margin-top: 14px; }
+  .hero .cta { margin-top: 18px; }
+  .hero .cta + .meta { margin-top: 12px; }
+  .hero .stage { margin-top: 16px; }
+  .hero .screen { height: calc(var(--u) * 336); }
+}
+
+/* A narrow window keeps the section menu: one line under the bar, and it scrolls sideways. */
+@media (max-width: 900px) {
+  .nav { flex-wrap: wrap; align-content: flex-start; height: auto; row-gap: 0; }
+  .brand { height: 52px; }
+  .nav nav {
+    display: flex; order: 5; flex: 0 0 100%; gap: 22px; overflow-x: auto; scrollbar-width: none; padding: 18px 14px 2px;
+  }
+  .nav nav::-webkit-scrollbar { display: none; }
+}
+/* On a phone the menu is longer than the bar: its end fades, to say that there is more. */
+@media (max-width: 560px) {
+  .nav nav { padding-right: 40px; -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); }
+}
+
+/* A phone draws the first screen bigger, with three Dock icons, so a person can read the tiles. */
+@media (max-width: 760px) {
+  .hero .stage { --design: 500; }
+  .explained .dock i:nth-child(n+4) { display: none; }
+  .hero .screen { height: calc(var(--u) * 300); }
 }

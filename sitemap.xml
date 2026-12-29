@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://wingg.app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wingg.app/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://wingg.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wingg.app/"/>
+  </url>
+  <url>
+    <loc>https://wingg.app/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wingg.app/terms/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://wingg.app/pt/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wingg.app/terms/"/>
+  </url>
+  <url>
+    <loc>https://wingg.app/refund/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wingg.app/refund/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://wingg.app/pt/refund/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wingg.app/refund/"/>
+  </url>
+  <url>
+    <loc>https://wingg.app/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wingg.app/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://wingg.app/pt/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wingg.app/privacy/"/>
+  </url>
+  <url>
+    <loc>https://wingg.app/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wingg.app/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://wingg.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wingg.app/"/>
+  </url>
+  <url>
+    <loc>https://wingg.app/pt/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wingg.app/terms/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://wingg.app/pt/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wingg.app/terms/"/>
+  </url>
+  <url>
+    <loc>https://wingg.app/pt/refund/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wingg.app/refund/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://wingg.app/pt/refund/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wingg.app/refund/"/>
+  </url>
+  <url>
+    <loc>https://wingg.app/pt/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wingg.app/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://wingg.app/pt/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wingg.app/privacy/"/>
+  </url>
+</urlset>
