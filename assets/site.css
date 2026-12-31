@@ -312,6 +312,9 @@ button.ok:hover { transform: scale(1.08); }
 .foot-row { max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter) 28px; display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 14px; color: #b4b9c4; }
 .foot-row span { margin-right: auto; }
 .foot-row a { color: var(--text); }
+.foot-badges { list-style: none; max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter) 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.foot-badges a { display: block; }
+.foot-badges img { display: block; width: auto; height: 40px; }
 .foot-hills { display: block; width: 100%; height: clamp(70px, 10vw, 150px); margin-bottom: 0; }
 .foot { display: flex; flex-direction: column-reverse; }
 
