@@ -65,6 +65,7 @@ if (agentsStrip) {
   const next = () => {
     index = (index + 1) % messages.length;
     const message = messages[index];
+    tile.dataset.kind = message.kind;
     tile.querySelector(".says").textContent = message.says;
     tile.querySelector(".detail").textContent = message.detail;
     tile.querySelector(".ok.ring").hidden = !message.asks;
@@ -108,7 +109,6 @@ if (customField) {
 const galleryRail = document.getElementById("gallery-rail");
 if (galleryRail) {
   const gallery = document.getElementById("gallery");
-  const pause = document.getElementById("gallery-pause");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   let held = false;
   let drag = null;
@@ -159,7 +159,7 @@ if (galleryRail) {
   addEventListener("load", measure);
   let auto = false;
   const step = (now) => {
-    const still = held || drag || calm.matches || gallery.classList.contains("paused");
+    const still = held || drag || calm.matches;
     if (busy()) {
       place = galleryRail.scrollLeft;
     } else if (last !== null) {
@@ -221,11 +221,6 @@ if (galleryRail) {
   });
   addEventListener("pointerup", () => { drag = null; });
   galleryRail.addEventListener("dragstart", (event) => event.preventDefault());
-  pause.addEventListener("click", () => {
-    const paused = gallery.classList.toggle("paused");
-    pause.setAttribute("aria-pressed", String(paused));
-    pause.textContent = paused ? pause.dataset.play : pause.dataset.pause;
-  });
 }
 
 // The reseller (Paddle) takes the payment. Its script loads when the page is at rest, to ask for the prices in the

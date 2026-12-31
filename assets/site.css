@@ -74,6 +74,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn.small { min-height: 36px; padding: 0 16px; border-radius: 10px; font-size: 15px; }
 .btn.ghost { background: transparent; color: var(--ink); font-weight: 500; box-shadow: inset 0 0 0 1px var(--line-strong); }
 .btn.ghost:hover { background: var(--raise); }
+/* The way to another page: as strong as the button that buys, in white, so the peach one stays the only one that buys. */
+.btn.light { background: #fff; color: #14161c; }
+.btn.light:hover { background: #e6e8ee; }
+.btn.light span { margin-left: 8px; }
+.agents-more { margin-top: 24px; }
+@media (max-width: 760px) { .agents-more .btn { width: 100%; } }
 /* Off until Wingg is sold: it says so, and it takes no click. */
 .btn.soon, .btn.soon:hover { background: var(--raise); color: var(--ink); font-weight: 500; box-shadow: inset 0 0 0 1px var(--line); cursor: default; }
 .btn.soon:active { transform: none; }
@@ -85,13 +91,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .display span { color: var(--peach); }
 h1.display, .close .display { font-size: clamp(2.6rem, 5.4vw + 0.6rem, 5.5rem); line-height: 1.02; }
 .display.small { font-size: clamp(1.8rem, 2vw + 1rem, 2.5rem); }
-.lead { text-wrap: balance; margin-top: 20px; max-width: 34em; font-size: clamp(1.06rem, 0.4vw + 1rem, 1.19rem); line-height: 1.45; color: var(--text); text-wrap: pretty; }
+.lead { margin-top: 20px; max-width: 34em; font-size: clamp(1.06rem, 0.4vw + 1rem, 1.19rem); line-height: 1.45; color: var(--text); text-wrap: pretty; }
 .meta, .fine, .hint, .more { font-size: 14px; color: #b4b9c4; }
 
 /* Sections */
 main { max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 .hero { padding-top: clamp(28px, 3.2vw, 40px); text-align: center; }
-.hero .lead, .band > .lead { text-wrap: balance; margin-left: auto; margin-right: auto; }
+/* Wide enough for a short text to stay on one line. A longer one gets two lines of the same length. */
+.hero .lead, .band > .lead { max-width: 46em; text-wrap: balance; margin-left: auto; margin-right: auto; }
 .cta { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 .cta + .meta { margin-top: 16px; }
 /* The launch price's sticker: it sits on the corner of the buy button, a little turned, as a label stuck on it. */
@@ -103,6 +110,7 @@ main { max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding
 /* The note for a visitor in Brazil: a green box under the buy buttons, in the green of the flag. */
 .brazil { display: flex; align-items: center; gap: 12px; width: fit-content; max-width: 100%; margin: 20px auto 0; padding: 12px 18px; border-radius: 14px; background: rgba(0, 156, 59, 0.2); box-shadow: inset 0 0 0 1px rgba(64, 214, 123, 0.55); color: #e6fff0; font-size: 1.06rem; font-weight: 600; text-align: left; }
 .brazil[hidden] { display: none; }
+.brazil { text-wrap: balance; }
 .brazil .flag { flex: none; width: 30px; height: 21px; }
 .brazil + .meta { margin-top: 14px; }
 .hero .stage { margin-top: 22px; }
@@ -110,16 +118,16 @@ main { max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding
 .band { padding-top: clamp(96px, 11vw, 168px); text-align: center; }
 .band > .stage, .day > .stage { margin-top: 36px; }
 .band.narrow, .band.split { text-align: left; }
-.band.narrow > .lead { text-wrap: balance; margin-left: 0; }
+.band.narrow > .lead { max-width: none; text-wrap: pretty; margin-left: 0; }
 .band.narrow { max-width: 760px; margin: 0 auto; }
 .band.close { padding-bottom: clamp(72px, 9vw, 128px); }
 
 /* A Mac screen. Everything in it is sized in --u, one design pixel of a 1320 px wide screen. */
-.stage { position: relative; container-type: inline-size; --design: 1320; }
+.stage { position: relative; container-type: inline-size; --design: 1390; }
 .stage > * { --u: calc(100cqw / var(--design)); }
 .stage.zoom { --design: 560; }
 .stage.laptop { --design: 940; }
-.stage.wide { --design: 1520; }
+.stage.wide { --design: 1570; }
 .screen {
   position: relative; overflow: hidden; height: calc(var(--u) * 400); border-radius: calc(var(--u) * 22);
   border: 1px solid var(--line-strong); background: #ffe2b0; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
@@ -127,6 +135,9 @@ main { max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding
 .screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(118deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 32%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); }
 .screen.low { height: calc(var(--u) * 250); }
 .screen.tall { height: calc(var(--u) * 580); }
+/* The panel that a visitor can answer stands in the screen, over its wing: the screen is as tall as it needs. */
+.screen.holds-panel { height: auto; padding: 24px 16px calc(var(--u) * 86); }
+.holds-panel .apanel { box-shadow: 0 24px 50px rgba(24, 10, 34, 0.4); }
 .screen.show { height: calc(var(--u) * 640); }
 .screen.macbook { height: calc(var(--u) * 590); border: calc(var(--u) * 14) solid #1b1e26; border-radius: calc(var(--u) * 30); outline: 1px solid var(--line-strong); }
 .screen.macbook::before { content: ""; position: absolute; z-index: 3; left: 50%; top: 0; width: calc(var(--u) * 150); height: calc(var(--u) * 26); transform: translateX(-50%); background: #1b1e26; border-radius: 0 0 calc(var(--u) * 12) calc(var(--u) * 12); }
@@ -169,7 +180,7 @@ main { max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding
 .wing.left { justify-self: end; transform-origin: right center; }
 .wing.right { justify-self: start; transform-origin: left center; }
 .tile {
-  position: relative; overflow: hidden; flex: none; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 3);
+  position: relative; overflow: hidden; flex: none; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 3); text-align: left;
   border-radius: calc(var(--u) * 12); padding: 0 calc(var(--u) * 12); background: var(--tile); color: var(--val);
   transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out), opacity 0.4s var(--ease-out);
 }
@@ -201,26 +212,39 @@ button.tile:focus-visible { outline: 2px solid #fff; outline-offset: calc(var(--
 .devices-labels { margin-top: 14px; display: grid; grid-template-columns: 33fr 67fr; gap: 2%; font-size: 14px; color: #b4b9c4; }
 .tile .lab { display: flex; align-items: center; gap: calc(var(--u) * 5); font-size: calc(var(--u) * 12); line-height: 1.2; color: var(--lab); white-space: nowrap; }
 .tile b { font-size: calc(var(--u) * 13); line-height: 1.2; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.tile .i { width: calc(var(--u) * 15); height: calc(var(--u) * 15); flex: none; fill: none; stroke: color-mix(in srgb, var(--c) 78%, var(--val)); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.tile .fill { position: absolute; z-index: 0; inset: 0 auto 0 0; width: var(--p); background: color-mix(in srgb, var(--c) 26%, transparent); }
-.tile .bars { position: absolute; z-index: 0; inset: 0; display: flex; align-items: flex-end; gap: calc(var(--u) * 3); }
-.tile .bars i { flex: 1; height: var(--h); border-radius: calc(var(--u) * 2) calc(var(--u) * 2) 0 0; background: color-mix(in srgb, var(--c) 26%, transparent); }
-.tile.ask { flex-direction: row; align-items: center; gap: calc(var(--u) * 12); padding: 0 calc(var(--u) * 9) 0 calc(var(--u) * 14); background: var(--att); }
+:where(.ai) { display: block; background: var(--c); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.tile .ai { width: calc(var(--u) * 17); height: calc(var(--u) * 17); flex: none; background: color-mix(in srgb, var(--c) 82%, var(--val)); }
+/* The light of the widget's color in the tile's corner, as in the app. */
+.tile[style*="--c"] { background: radial-gradient(120% 150% at 0% 100%, color-mix(in srgb, var(--c) 30%, var(--tile)), var(--tile) 72%) var(--tile); }
+.tile.row { flex-direction: row; align-items: center; justify-content: flex-start; gap: calc(var(--u) * 10); }
+.tile .txt { display: flex; flex-direction: column; gap: calc(var(--u) * 3); }
+.focus-ring { flex: none; width: calc(var(--u) * 26); height: calc(var(--u) * 26); border-radius: 50%; background: conic-gradient(color-mix(in srgb, var(--c) 82%, var(--val)) var(--p), color-mix(in srgb, var(--val) 18%, transparent) 0); -webkit-mask: radial-gradient(closest-side, transparent 74%, #000 76%); mask: radial-gradient(closest-side, transparent 74%, #000 76%); }
+.cover { flex: none; width: calc(var(--u) * 30); height: calc(var(--u) * 30); border-radius: calc(var(--u) * 7); }
+.tile.mini .focus-ring, .tile.mini .cover { width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+.pause-mark { flex: none; width: calc(var(--u) * 28); height: calc(var(--u) * 28); border-radius: 50%; background: linear-gradient(var(--val), var(--val)) 39% 50% / 11% 38% no-repeat, linear-gradient(var(--val), var(--val)) 61% 50% / 11% 38% no-repeat, color-mix(in srgb, var(--val) 16%, transparent); }
+.tile .fill { position: absolute; z-index: 0; inset: 0 auto 0 0; width: var(--p); background: color-mix(in srgb, var(--val) 13%, transparent); }
+/* The Agents tile when a session speaks: a light says what kind of message it is, and the sign on the logo says it too. */
+.tile.ask { --kind: #4c8dff; --sign: #ff9f0a; --mark: "!"; flex-direction: row; align-items: center; gap: calc(var(--u) * 11); padding: 0 calc(var(--u) * 9) 0 calc(var(--u) * 9); background: linear-gradient(100deg, color-mix(in srgb, var(--kind) 34%, var(--att)), var(--att) 85%); }
+.tile.ask[data-kind="error"] { --kind: #ff453a; --sign: #ff453a; --mark: "\00d7"; }
+.tile.ask[data-kind="done"] { --kind: #30d158; --sign: #30d158; --mark: "\2713"; }
+.agent { position: relative; flex: none; display: grid; place-items: center; width: calc(var(--u) * 30); height: calc(var(--u) * 30); border-radius: calc(var(--u) * 8); background: #1c1c1e; }
+.agent img { display: block; width: 66%; height: 66%; }
+.agent .sign { position: absolute; right: calc(var(--u) * -4); bottom: calc(var(--u) * -4); display: grid; place-items: center; width: calc(var(--u) * 13); height: calc(var(--u) * 13); border-radius: 50%; background: var(--sign); box-shadow: 0 0 0 calc(var(--u) * 1.5) #1c1c1e; }
+.agent .sign::after { content: var(--mark); color: #000; font: 800 calc(var(--u) * 9)/1 var(--sans); }
 .tile.ask .txt { display: flex; flex-direction: column; gap: calc(var(--u) * 3); }
 .tile.ask strong { display: flex; align-items: center; gap: calc(var(--u) * 8); font-size: calc(var(--u) * 13); line-height: 1.2; font-weight: 600; white-space: nowrap; }
 .tile.ask .detail { font-size: calc(var(--u) * 12); line-height: 1.2; color: var(--lab); white-space: nowrap; }
-.tile.ask .dot { flex: none; width: calc(var(--u) * 9); height: calc(var(--u) * 9); border-radius: 50%; background: #ff9f0a; }
 .tile.ask .ok {
   flex: none; display: grid; place-items: center; width: calc(var(--u) * 30); height: calc(var(--u) * 30); border-radius: 50%;
   background: var(--pf); color: var(--pt); transition: transform 0.2s var(--ease-out), background-color 0.35s var(--ease-out);
 }
-.tile.ask .ok .i { width: calc(var(--u) * 17); height: calc(var(--u) * 17); stroke: currentColor; stroke-width: 2; }
+.tile.ask .ok .i { width: calc(var(--u) * 17); height: calc(var(--u) * 17); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 button.ok:hover { transform: scale(1.08); }
 .ok:focus-visible { outline: 2px solid #ff9f0a; outline-offset: 2px; border-radius: 50%; }
 
-/* Without Wingg: the room beside the Dock is free, shown as two dashed outlines. */
-.strip[data-wings="off"] .wing { background: transparent; box-shadow: none; outline: calc(var(--u) * 1.5) dashed rgba(26, 20, 32, 0.5); outline-offset: calc(var(--u) * -1.5); }
-.strip[data-wings="off"] .tile { opacity: 0; }
+/* Without Wingg there is only the Dock. */
+.strip[data-wings] .wing { transition: opacity 0.35s var(--ease-out); }
+.strip[data-wings="off"] .wing { opacity: 0; }
 
 /* The Agents demo shows one wing, close up. */
 .strip.solo { left: calc(var(--u) * -330); transform: none; width: auto; grid-template-columns: auto auto; }
@@ -267,7 +291,7 @@ button.ok:hover { transform: scale(1.08); }
 /* Agents: words on one side, the wing close up on the other. */
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
 .steps { margin: 28px 0 0; padding: 0; list-style: none; counter-reset: step; border-top: 1px solid var(--line); }
-.steps li { counter-increment: step; display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+.steps li { text-wrap: pretty; counter-increment: step; display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
 .steps li::before { content: counter(step); flex: none; width: 1.5em; color: var(--dim); font-variant-numeric: tabular-nums; }
 .fine { margin-top: 18px; }
 .hint { margin-top: 16px; min-height: 1.5em; }
@@ -277,7 +301,7 @@ button.ok:hover { transform: scale(1.08); }
 /* Questions */
 .faq { margin-top: 28px; border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
-.faq summary { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; color: var(--ink); font-size: 1.06rem; font-weight: 500; cursor: pointer; list-style: none; }
+.faq summary { text-wrap: balance; display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; color: var(--ink); font-size: 1.06rem; font-weight: 500; cursor: pointer; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; flex: none; color: var(--dim); font-weight: 300; font-size: 1.4rem; line-height: 1; transition: transform 0.3s var(--ease-out); }
 .faq details[open] summary::after { transform: rotate(45deg); }
@@ -314,11 +338,11 @@ button.ok:hover { transform: scale(1.08); }
   .widgets > div:nth-child(n + 3) { margin-top: 18px; border-top: 1px solid var(--line); }
 }
 @media (max-width: 760px) {
-  .stage { --design: 700; }
+  .stage { --design: 740; }
   .stage.zoom { --design: 440; }
   .stage.laptop { --design: 760; }
   .stage.wide { --design: 1100; }
-  .strip.solo { left: calc(var(--u) * -440); }
+  .strip.solo .tile-pic { display: none; }
   .devices, .devices-labels { grid-template-columns: 1fr; gap: 28px; }
   .devices-labels { display: none; }
   .screen.show { height: calc(var(--u) * 620); }
@@ -341,7 +365,7 @@ button.ok:hover { transform: scale(1.08); }
 .legal a { overflow-wrap: anywhere; }
 
 /* A short side note in the wingman's voice. */
-.hand { display: inline-block; font-size: 1.06rem; font-weight: 500; color: var(--peach); }
+.hand { text-wrap: balance; display: inline-block; font-size: 1.06rem; font-weight: 500; color: var(--peach); }
 .aside { margin-top: 14px; }
 /* One sentence of a note: a line breaks between sentences, not inside one. */
 .hand .unit { display: inline-block; }
@@ -360,7 +384,7 @@ button.ok:hover { transform: scale(1.08); }
 .gallery::before, .gallery::after { content: ""; position: absolute; inset: auto 0 0; pointer-events: none; background-repeat: repeat-x; }
 .gallery::before { height: 62%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cpath fill='%238a72e6' d='M0 110C200 20 400 20 600 110S1000 200 1200 110V400H0Z'/%3E%3C/svg%3E"); background-size: 1500px 100%; background-position-x: calc(var(--far, 0) * -1px); opacity: 0.75; }
 .gallery::after { height: 38%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cpath fill='%236a54cc' d='M0 90C150 160 450 160 600 90S1050 20 1200 90V400H0Z'/%3E%3C/svg%3E"); background-size: 1900px 100%; background-position-x: calc(var(--near, 0) * -1px); opacity: 0.8; }
-.gallery .rail, .gallery .pause { z-index: 1; }
+.gallery .rail { z-index: 1; }
 .gallery .rail { position: relative; }
 /* --k is the size of the row: 1 on a computer, smaller on a phone. Every length of the row takes it. CSS zoom is not used:
    Safari on a phone keeps the scroll area of the full size, and the row shows an empty part and jumps. */
@@ -392,13 +416,23 @@ button.ok:hover { transform: scale(1.08); }
   .piece .alert, .piece .calm { transition: grid-template-columns 0.45s var(--ease-out), opacity 0.3s var(--ease-out); }
 }
 .tag { --k: var(--tag-k, 1); position: relative; display: table; margin: 0 0 calc(16px * var(--k)) calc(18px * var(--k)); padding: calc(8px * var(--k)) calc(14px * var(--k)); border-radius: calc(12px * var(--k)); background: #fffaf2; color: var(--tag-ink, var(--sky-ink)); font-size: 15px; font-weight: 600; line-height: 1.2; transform: rotate(-2deg); box-shadow: 0 8px 18px rgba(40, 20, 90, 0.28); }
+.tag { width: max-content; white-space: nowrap; }
 .tag::after { content: ""; position: absolute; left: 22px; top: 100%; border: 8px solid transparent; border-top-color: #fffaf2; border-bottom: 0; }
-.pause { position: absolute; right: var(--gutter); bottom: 20px; min-height: 36px; padding: 0 14px; border-radius: 10px; background: rgba(13, 15, 20, 0.88); color: #fff; font-size: 14px; font-weight: 500; }
-.pause:hover { background: #0d0f14; }
-@media (prefers-reduced-motion: reduce) { .pause { display: none; } }
+/* The widgets that are not in the mosaic: a plain list. */
+#others { margin-top: clamp(64px, 7vw, 96px); }
+.others { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px clamp(20px, 2.6vw, 40px); max-width: 1240px; margin: 40px auto 0; text-align: left; }
+.others li { display: flex; gap: 14px; }
+.plate { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #000; box-shadow: inset 0 0 0 1px var(--line); }
+.plate .ai { width: 26px; height: 26px; }
+.others b { display: block; color: var(--ink); font-weight: 600; line-height: 1.3; }
+.others li div span { display: block; text-wrap: balance; margin-top: 2px; font-size: 15px; line-height: 1.4; color: #a3a8b4; }
+.maker-more { margin-top: 18px; }
+.maker-more a { color: var(--ink); text-underline-offset: 4px; }
+.others-more { margin-top: 44px; color: var(--peach); font-size: 1.06rem; font-weight: 500; }
+@media (max-width: 1080px) { .others { max-width: 760px; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .others { grid-template-columns: 1fr; gap: 20px; } }
 .screen.warm { background: linear-gradient(160deg, #ffe0b0, #ffb98a 60%, #f9a08c); }
 
-/* The widgets by kind of day: three plain columns. */
 
 /* Make it yours: the wings on a field of color, with their two looks and the themes. */
 .field { position: relative; overflow: hidden; margin-top: 36px; padding: 28px 28px 0; border-radius: 28px; background: linear-gradient(170deg, #f79a8e, #ee6f8e); text-align: center; }
@@ -430,7 +464,8 @@ button.ok:hover { transform: scale(1.08); }
 .versus thead th { color: var(--dim); font-size: 14px; font-weight: 600; }
 .versus thead th.us { color: var(--peach); }
 .versus tbody th { width: 24%; color: var(--ink); font-weight: 600; }
-.versus td { width: 38%; }
+.versus td, .versus thead th { width: 38%; }
+.versus thead td { width: 24%; padding: 0; }
 .versus td.us { color: var(--ink); }
 @media (max-width: 760px) {
   .versus thead { display: none; }
@@ -449,11 +484,11 @@ button.ok:hover { transform: scale(1.08); }
   .versus tbody th { width: auto; }
   .field .control { align-items: center; }
   .explained .dock i:nth-child(n+6), .field .dock i:nth-child(n+6) { display: none; }
-  .explained .wing.left .tile:not(:first-child), .explained .wing.right .tile.ask { display: none; }
+  .explained .wing.left > :not(:first-child), .explained .wing.right .tile.ask { display: none; }
   .field .strip.free .wing.left .tile:not(:first-child), .field .strip.free .wing.right .tile.ask { display: none; }
   /* A rule of this site: no screen edge ever cuts a wing. On a phone the Dock is shorter and the wide monitor is drawn smaller. */
   .devices .dock i:nth-child(n+6) { display: none; }
-  .stage.wide { --design: 1400; }
+  .stage.wide { --design: 1520; }
   /* The Dock part reads from the left on a phone, like its table. */
   #dock { text-align: left; }
   #dock > .lead { margin-left: 0; text-wrap: pretty; }
@@ -461,7 +496,8 @@ button.ok:hover { transform: scale(1.08); }
   .explained .notes { display: none; }
   /* The mosaic is drawn smaller. A tag keeps a size that a person can read. */
   .rail { --k: 0.55; }
-  .gallery .tag { --tag-k: 0.8; font-size: 12.5px; }
+  .gallery .tag { --tag-k: 0.8; font-size: 12.5px; width: auto; max-width: 100%; white-space: normal; text-wrap: balance; }
+  .gallery .tag br { display: none; }
   .rail { padding: 32px 0 60px; }
 }
 
@@ -502,7 +538,7 @@ button.ok:hover { transform: scale(1.08); }
 
 /* A phone draws the first screen bigger, with three Dock icons, so a person can read the tiles. */
 @media (max-width: 760px) {
-  .hero .stage { --design: 500; }
+  .hero .stage { --design: 592; }
   .explained .dock i:nth-child(n+4) { display: none; }
   .hero .screen { height: calc(var(--u) * 300); }
 }
@@ -522,25 +558,26 @@ button.ok:hover { transform: scale(1.08); }
 .apanel { max-width: 440px; margin: 0 auto; padding: 14px; border: 1px solid #2a2a2e; border-radius: 26px; background: #000; color: #fff; font-size: 14px; line-height: 1.35; text-align: left; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
 .apanel p { margin: 0; }
 .apanel-head { display: flex; align-items: center; gap: 8px; padding: 4px 6px 12px; font-weight: 600; font-size: 15px; }
-.apanel-head .i { width: 18px; height: 18px; color: #ffb37a; }
-.acard { padding: 12px 14px 14px; border-radius: 16px; background: #1c1c1e; }
+.apanel-head .ai { --c: #72a5ff; width: 20px; height: 20px; }
+/* One session: a light in the color of its state, the agent's logo with its sign, and the whole message. */
+.acard { --u: 1px; --kind: #4c8dff; --sign: #ff9f0a; --mark: "!"; --state: #ff9f0a; padding: 14px; border-radius: 16px; background: radial-gradient(130% 120% at 0 0, color-mix(in srgb, var(--kind) 16%, #1c1c1e), #1c1c1e 70%); }
+.acard.done { --kind: #30d158; --sign: #30d158; --mark: "\2713"; --state: #30d158; }
 .acard + .acard { margin-top: 8px; }
-.acard-top { display: flex; align-items: center; gap: 8px; }
-.acard-top strong { font-size: 15px; }
-.adot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #ff9f0a; }
-.adot.done { background: #30d158; }
-.achip { margin-left: auto; padding: 2px 8px; border-radius: 999px; background: #2c2c2e; color: #c7c7cc; font-size: 12px; white-space: nowrap; }
-.acard-sub, .acard-note { color: #a1a1a8; }
-.acard-sub { padding-left: 17px; }
+.acard-top { display: flex; align-items: center; gap: 14px; }
+.acard-top strong { display: block; font-size: 15px; }
+.acard-top p span { color: #c7c7cc; }
+.acard-top em { font-style: normal; color: var(--state); }
+.acard .agent { width: 34px; height: 34px; background: #2c2c2e; }
+.acard-note { color: #a1a1a8; }
 .acard-line, .acard-msg { margin-top: 8px !important; }
 .acard-msg code, .acode { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; }
-.acard-msg code { color: #ffd60a; }
+.acard-msg code { padding: 1px 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); color: #f2c57c; }
 .acode { margin: 8px 0 !important; padding: 10px 12px; border-radius: 10px; background: #000; overflow-x: auto; white-space: nowrap; }
 .acts { display: flex; gap: 8px; margin-top: 12px !important; }
 .acts .grow { flex: 1; }
 .acts.stack { flex-direction: column; }
 .abtn, .achoice, .asend { border: 0; font: inherit; color: #fff; background: #3a3a3c; cursor: pointer; }
-.abtn { padding: 7px 14px; border-radius: 10px; font-weight: 600; }
+.abtn { white-space: nowrap; padding: 7px 14px; border-radius: 10px; font-weight: 600; }
 .abtn.main { background: #fff; color: #000; }
 .achoice { display: block; padding: 9px 12px; border-radius: 10px; background: #2c2c2e; text-align: left; }
 .achoice strong, .achoice span { display: block; }
@@ -556,7 +593,7 @@ button.ok:hover { transform: scale(1.08); }
 .said { display: none; margin-top: 10px !important; color: #30d158; font-weight: 600; }
 .acard.answered .acts { display: none; }
 .acard.answered .said { display: block; }
-.acard.answered .adot { background: #8e8e93; }
+.acard.answered { --kind: #8e8e93; --sign: #8e8e93; --state: #a1a1a8; }
 
 /* The rings of Agent limits, drawn in the page. A state sets how much is used and where the clock is. */
 .rings { --week: 24; --hours: 62; --week-now: 40; --hours-now: 76; --week-ink: #e0785a; --hours-ink: #e0785a; --week-left: 0; --hours-left: 0;
@@ -621,7 +658,4 @@ button.ok:hover { transform: scale(1.08); }
 .k { width: 16px; height: 0; border-top: 2px solid #b3a4ff; }
 .k.clock { border-top: 2px dashed #c7c7cc; }
 .k.ahead { border-top: 2px dotted #ff9a8a; }
-.apanel-head .i { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-/* On the coding agents page the Agents tile has the Agent limits tile beside it, so the wing starts more to the left. */
-#sessions .strip.solo { left: calc(var(--u) * -402); }
-@media (max-width: 760px) { #sessions .strip.solo { left: calc(var(--u) * -468); } }
+@media (max-width: 420px) { .holds-panel .acts { gap: 5px; } .holds-panel .abtn { padding-left: 8px; padding-right: 8px; } .holds-panel .grow { min-width: 0; } }
