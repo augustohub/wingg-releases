@@ -328,3 +328,17 @@ if (rings) {
     });
   });
 }
+
+// The download page: the file starts once the page is loaded. Only a fresh visit starts it: a reload, the back button
+// and the change of language do not download the file again.
+const download = document.querySelector("[data-download]");
+if (download) {
+  const visit = performance.getEntriesByType("navigation")[0];
+  const fromItself = document.referrer.startsWith(location.origin) && document.referrer.endsWith("/download/");
+  if ((!visit || visit.type === "navigate") && !fromItself) {
+    // A short wait, so the counter of visits has loaded before the browser asks for the file.
+    const start = () => setTimeout(() => { location.href = download.href; }, 800);
+    if (document.readyState === "complete") start();
+    else addEventListener("load", start, { once: true });
+  }
+}

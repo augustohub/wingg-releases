@@ -367,6 +367,12 @@ button.ok:hover { transform: scale(1.08); }
 .legal section p { margin-top: 12px; text-wrap: pretty; }
 .legal a { overflow-wrap: anywhere; }
 
+/* The download page: the steps that put Wingg on the Mac. */
+.steps { margin-top: 36px; list-style: none; counter-reset: step; border-top: 1px solid var(--line); }
+.steps li { counter-increment: step; display: flex; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-wrap: pretty; }
+.steps li::before { content: counter(step); flex: none; width: 1ch; color: var(--peach); font-family: var(--display); font-weight: 600; font-variant-numeric: tabular-nums; }
+.again { margin-top: 32px; }
+
 /* A short side note in the wingman's voice. */
 .hand { text-wrap: balance; display: inline-block; font-size: 1.06rem; font-weight: 500; color: var(--peach); }
 .aside { margin-top: 14px; }
