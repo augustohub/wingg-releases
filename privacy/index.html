@@ -52,7 +52,7 @@
 <main id="main">
 <article class="legal">
   <h1 class="display small">Privacy</h1>
-  <p class="meta">Last updated on 31 December 2026.</p>
+  <p class="meta">Last updated on 1 January 2027.</p>
   <p class="lead">Wingg works on your Mac. The app has no account, no analytics and no tracking. A few things go out to the internet, each one for a job you see. This page lists all of them.</p>
     <section>
     <h2>This website</h2>
@@ -70,11 +70,12 @@
     <h2>The license and the trial</h2>
         <p>When a trial starts, when you activate a license and when Wingg checks it, the app talks to our license server.</p>
         <p>It sends the license key, the model of the Mac (such as MacBook Air) and a code for that Mac. The code is a one-way hash made from the Mac&#39;s hardware ID. The hardware ID itself and the Mac&#39;s name are never sent.</p>
+        <p>A trial sends only that code and the time it started. If you ask the app for a lost key, it sends the email address you type.</p>
         <p>We keep them to know which Macs use a license, since one license works on up to 3 Macs.</p>
       </section>
     <section>
     <h2>What the widgets send</h2>
-        <p>Updates: once a day Wingg asks GitHub for the list of new versions. It sends no system profile.</p>
+        <p>Updates: when it opens, and every 6 hours after that, Wingg asks GitHub for the list of new versions. It sends no system profile.</p>
         <p>Weather: the coordinates of the city you picked, or of the city nearest to your Mac if you turned that on, go to Apple&#39;s weather service. Your exact place is never saved or sent.</p>
         <p>Media: the title, artist, album and length of the track that plays go to LRCLIB, to find its lyrics. You can turn lyrics off. A Spotify cover is loaded from the address Spotify gives.</p>
         <p>YouTube, Pull requests, Bookmarks, Video download and Speed test are off at first. Each one talks only to the service it shows: YouTube with your own Google key, GitHub through your own gh tool, the site of a link you saved, the site of a video link you gave, and Apple&#39;s servers for a test you start.</p>
